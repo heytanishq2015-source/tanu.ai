@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Guide — Learn Artificial Intelligence</title>
+  <meta name="description" content="A concise, responsive one-page website that explains Artificial Intelligence: history, types, use-cases, and resources." />
+  <style>
+    :root{
+      --bg:#0af411;
+      --card:#0b1220;
+      --muted:#ff0202;
+      --accent:#3e0ff7;
+      --glass: oklab(76.751% -0.13549 -0.00059 / 0.03);
+      --max-width:1100px;
+      --radius:14px;
+      --transition:300ms cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(110,231,183,0.06), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(99,102,241,0.04), transparent),
+                  var(--bg);
+      color:#5509fa;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:28px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#6ee7b7,#6366f1);
+      display:grid;place-items:center;font-weight:700;color:#051023;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+    nav a:hover{color:var(--accent)}
+
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px;
+    }
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.7);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    h1{font-size:32px;margin:0 0 8px 0;line-height:1.05}
+    .subtitle{color:var(--muted);font-size:15px;margin-bottom:18px}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#052024;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(99,102,241,0.15);}
+    .cta:active{transform:translateY(1px)}
+
+    /* quick facts */
+    .facts{display:flex;gap:12px;margin-top:12px}
+    .fact{background:var(--glass);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--muted)}
+
+    /* right panel */
+    .panel{display:flex;flex-direction:column;gap:12px}
+    .panel .mini{display:flex;align-items:center;gap:12px}
+    .badge{background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;min-width:64px;text-align:center}
+
+    /* sections */
+    section{margin-bottom:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+    .feature{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin:0 0 8px 0}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* timeline */
+    .timeline{position:relative;padding-left:20px}
+    .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(#6ee7b7,#6366f1);opacity:0.18}
+    .event{position:relative;padding:14px 12px;margin-bottom:8px;background:rgba(255,255,255,0.02);border-radius:10px}
+    .event::before{content:'';position:absolute;left:-14px;top:18px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#6ee7b7,#6366f1)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* card micro-interactions */
+    .feature, .card, .panel .mini, .event{transition:transform var(--transition), box-shadow var(--transition)}
+    .feature:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+
+    /* code sample */
+    pre{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:12px;border-radius:10px;overflow:auto}
+
+    /* small helpers */
+    .row{display:flex;gap:12px;align-items:center}
+    .spacer{flex:1}
+
+    /* responsive tweaks */
+    @media (max-width:650px){body{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <div style="font-weight:700">AI Guide</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px">Understand artificial intelligence</div>
+        </div>
+      </div>
+      <nav class="card" aria-label="main navigation">
+        <a href="#about">About</a>
+        <a href="#types">Types</a>
+        <a href="#use-cases">Use-cases</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1>Artificial Intelligence — explained simply</h1>
+          <p class="subtitle">A short guide to what AI is, how it works, where it’s used, and how to get started learning and building with it.</p>
+          <div class="row">
+            <a class="cta" href="#use-cases">Explore use-cases →</a>
+            <div class="spacer"></div>
+            <div class="facts">
+              <div class="fact">🔎 Definitions: Conceptual & technical</div>
+              <div class="fact">⚙️ Tools: ML, DL, NLP</div>
+            </div>
+          </div>
+
+          <hr style="opacity:0.04;margin:16px 0">
+          <div class="muted">Quick intro</div>
+          <p style="margin:8px 0 0 0;line-height:1.5;color:#040404">Artificial Intelligence (AI) is the field of creating machines or software that can perform tasks which normally require human intelligence—reasoning, perception, planning and language understanding. Modern AI heavily uses data and learning algorithms to build predictive models and generate behavior.</p>
+        </div>
+
+        <aside class="panel">
+          <div class="card mini" style="padding:14px">
+            <div class="row">
+              <div class="badge">What AI does</div>
+              <div>
+                <div style="font-weight:700">Recognize • Predict • Generate</div>
+                <div class="muted">From identifying images to generating text.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mini">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Key technologies</div>
+            <div class="row">
+              <div class="badge">ML</div>
+              <div class="badge">DL</div>
+              <div class="badge">NLP</div>
+            </div>
+          </div>
+
+          <div class="card mini">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Get started</div>
+            <div class="muted" style="font-size:13px">Try Python, follow tutorials, experiment with small datasets, and learn by building.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="card">
+        <h2 style="margin-top:0">About AI</h2>
+        <div class="muted">A brief history & conceptual overview</div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px;align-items:start">
+          <div>
+            <p style="margin:0 0 10px 0;color:#070707;line-height:1.6">AI as a field began in the 1950s with early thinkers and symbolic systems. Since the 2000s, the combination of larger datasets, faster compute (GPUs) and improved algorithms—especially deep learning—has led to dramatic progress. Today AI powers search, recommendation, image and speech recognition, language models, robotics and more.</p>
+            <div class="grid" style="margin-top:12px">
+              <div class="feature"><h3>Core idea</h3><p class="muted">Use data + algorithms to approximate decision functions.</p></div>
+              <div class="feature"><h3>Learning</h3><p class="muted">Supervised, unsupervised, reinforcement learning.</p></div>
+              <div class="feature"><h3>Models</h3><p class="muted">From linear models to deep neural networks and transformers.</p></div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="padding:12px">
+              <div class="muted">Timeline</div>
+              <div class="timeline" style="margin-top:8px">
+                <div class="event"><strong>1956</strong> — Dartmouth workshop: birth of AI as a field.</div>
+                <div class="event"><strong>1980s</strong> — Expert systems & symbolic AI.</div>
+                <div class="event"><strong>2012</strong> — Deep learning breakthrough in image recognition.</div>
+                <div class="event"><strong>2020s</strong> — Large language models and wide adoption.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="types">
+        <h2 style="margin-bottom:6px">Types of AI & approaches</h2>
+        <div class="muted" style="margin-bottom:12px">Common categories and how they differ</div>
+        <div class="grid">
+          <div class="feature"><h3>Narrow AI</h3><p class="muted">Designed for one task (e.g., spam detection).</p></div>
+          <div class="feature"><h3>General AI (AGI)</h3><p class="muted">Hypothetical—human-like flexible intelligence.</p></div>
+          <div class="feature"><h3>Reactive vs. Learning</h3><p class="muted">Some systems follow rules; others learn from data.</p></div>
+          <div class="feature"><h3>Supervised Learning</h3><p class="muted">Models trained with labeled examples.</p></div>
+          <div class="feature"><h3>Unsupervised Learning</h3><p class="muted">Finding structure without labels.</p></div>
+          <div class="feature"><h3>Reinforcement Learning</h3><p class="muted">Agents learn through trial and reward.</p></div>
+        </div>
+      </section>
+
+      <section id="use-cases" class="card">
+        <h2 style="margin-top:0">Use-cases</h2>
+        <p class="muted">Where AI is commonly applied today</p>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <ul style="margin:8px 0 0 18px;color:#060606">
+              <li>Search & recommendation systems</li>
+              <li>Computer vision: face & object recognition</li>
+              <li>Natural language processing: translation, chatbots</li>
+              <li>Healthcare: diagnostics, medical imaging</li>
+              <li>Autonomous systems: drones, vehicles</li>
+            </ul>
+          </div>
+          <div>
+            <ul style="margin:8px 0 0 18px;color:#050505">
+              <li>Generative AI: images, music, text</li>
+              <li>Finance: fraud detection, algorithmic trading</li>
+              <li>Industrial automation & predictive maintenance</li>
+              <li>Education: personalized learning</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources">
+        <h2>Learn & experiment</h2>
+        <div class="muted">Practical next steps and resources</div>
+        <div class="grid" style="margin-top:12px">
+          <div class="feature"><h3>Start coding</h3><p class="muted">Python + libraries (NumPy, pandas, scikit-learn, PyTorch/TensorFlow).</p></div>
+          <div class="feature"><h3>Courses</h3><p class="muted">Intro ML, deep learning specializations, NLP tracks.</p></div>
+          <div class="feature"><h3>Datasets</h3><p class="muted">Kaggle, UCI, Hugging Face datasets for experimentation.</p></div>
+          <div class="feature"><h3>Playground</h3><p class="muted">Try prebuilt models and APIs (text, images, speech).</p></div>
+          <div class="feature"><h3>Ethics</h3><p class="muted">Consider fairness, privacy, and safety as you build.</p></div>
+          <div class="feature"><h3>Communities</h3><p class="muted">Join forums, meetups, and open source projects.</p></div>
+        </div>
+
+        <div style="margin-top:14px" class="card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="muted">Tiny code example (Python) — a simple classifier pipeline</div>
+            <pre><code>from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+model = RandomForestClassifier(n_estimators=100)
+model.fit(X_train, y_train)
+print('accuracy:', accuracy_score(y_test, model.predict(X_test)))</code></pre>
+            <div class="muted">Copy this to a Python file and run after loading your dataset.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>© AI Guide • Built with HTML & CSS</div>
+          <div class="muted">Want this exported as a downloadable HTML? Ask and I will prepare it.</div>
+        </div>
+      </footer>
+          <section id="full-ai" class="card" style="margin-top:20px">
+        <h2 style="margin-top:0">Full Explanation of Artificial Intelligence</h2>
+        <p style="color:#020202;line-height:1.6">Artificial Intelligence (AI) is a branch of computer science that focuses on creating systems that think, learn, and act like humans. AI enables machines to understand, analyze, predict, and generate information. Below is a complete breakdown.</p>
+
+        <h3>What AI Does</h3>
+        <ul style="color:#020202;line-height:1.6">
+          <li>Recognize: faces, objects, handwriting</li>
+          <li>Understand: language, voice, text</li>
+          <li>Predict: suggestions, future outcomes, patterns</li>
+          <li>Generate: images, text, videos, music</li>
+        </ul>
+
+        <h3>Types of AI</h3>
+        <ul style="color:#050505;line-height:1.6">
+          <li><strong>Narrow AI:</strong> Performs one specific task (e.g., face unlock, YouTube recommendations).</li>
+          <li><strong>General AI:</strong> A future concept where machines think like humans.</li>
+          <li><strong>Super AI:</strong> More intelligent than humans—only theoretical.</li>
+        </ul>
+
+        <h3>Learning Types</h3>
+        <ul style="color:#040404;line-height:1.6">
+          <li><strong>Supervised Learning:</strong> Learns from labeled data.</li>
+          <li><strong>Unsupervised Learning:</strong> Finds patterns without labels.</li>
+          <li><strong>Reinforcement Learning:</strong> Learns by trial and reward.</li>
+        </ul>
+
+        <h3>AI Branches</h3>
+        <ul style="color:#050505;line-height:1.6">
+          <li>Machine Learning (ML)</li>
+          <li>Deep Learning (DL)</li>
+          <li>Natural Language Processing (NLP)</li>
+          <li>Computer Vision</li>
+          <li>Robotics</li>
+        </ul>
+
+        <h3>Real-Life Uses</h3>
+        <ul style="color:#020202;line-height:1.6">
+          <li>Gaming (bots, aim prediction)</li>
+          <li>Healthcare (X-ray analysis)</li>
+          <li>Finance (fraud detection)</li>
+          <li>Smartphones (voice assistants, camera AI)</li>
+          <li>Self-driving cars</li>
+          <li>E-commerce recommendations</li>
+        </ul>
+
+        <h3>How AI Works</h3>
+        <p style="color:#0c0c0c;line-height:1.6">AI takes input (text, image), processes it with algorithms, learns from data, makes predictions, and improves over time.</p>
+
+        <h3>Future of AI</h3>
+        <p style="color:#070707;line-height:1.6">AI will transform transportation, education, business, medicine, and entertainment. Ethical development is important for safety.</p>
+
+        <h3>Simple Definition</h3>
+        <p style="color:#050505;line-height:1.6"><strong>AI is technology that allows machines to learn, think, and solve problems like humans.</strong></p>
+      </section>
+<p>Tanishq_Sharma</p>
+<p>heytanishq.2015@gmail.com</p>
+    </main>
+  </div>
+</body>
+</html>
